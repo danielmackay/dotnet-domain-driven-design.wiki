@@ -1,5 +1,3 @@
-# Thoughts
-
 - Once you start relying on aggregates being loaded as 'entity sets', they must be loaded as such.  While this is possible with EF, it is error-prone if you need to load the same aggregate in multiple places.  To get around this you need to use a repository to load the aggregate root and all of its related entities in a single query.
 - Initially, I thought we could use repositories for commands, and then use the DbContext directly for queries, but if your queries rely on any computed properties that rely on the whole aggregate this isn't possible.  Could get around this though, by not using computed properties and instead storing the computed value in the DB.
 - Can't pass owned entities to constructors, so will need to use factory methods for those.
